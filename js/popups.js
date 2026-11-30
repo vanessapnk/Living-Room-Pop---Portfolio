@@ -49,6 +49,11 @@ function reverseBookClose() {
     openPopup("popup-about");
 
     // Começa já deslizado, sem transição, para depois animar de volta à posição original
+    const popupAbout = document.getElementById("popup-about");
+    popupAbout.classList.add("hide-icons");
+    const showIcons = () => popupAbout.classList.remove("hide-icons");
+    setTimeout(showIcons, 280);
+
     aboutBgClosed.style.transition = "none";
     aboutBgClosed.classList.add("slide-out");
     requestAnimationFrame(() => {

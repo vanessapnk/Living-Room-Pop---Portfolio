@@ -206,21 +206,29 @@
 }
 
 /* ── About ── */
+/* Escala única: 605 unidades dos SVGs = 85vh, para os 3 estados ficarem alinhados */
 .about-popup {
+  --s: calc(85vh / 605);
   position: relative;
-  width: 100vw;
-  height: 100vh;
+  display: grid;
+  place-items: center;
+  width: calc(var(--w, 826) * var(--s));
+  height: calc(605 * var(--s));
   container-type: inline-size;
 }
 
+#popup-about .about-popup { --w: 438; }
+
 .about-bg {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  height: calc(var(--h) * var(--s));
+  width: auto;
 }
+
+#about-bg-closed  { --h: 605; }
+#about-bg-opening { --h: 719; }
+#about-bg-open    { --h: 605; }
 
 .about-bg[hidden] {
   display: none;
@@ -232,8 +240,7 @@
   transition: transform 0.35s ease;
 }
 
-#about-bg-opening,
-#about-bg-open {
+#about-bg-opening {
   pointer-events: none;
 }
 
@@ -323,7 +330,7 @@
 
 #popup-about .popup-close-btn {
   top: 3%;
-  right: 8%;
+  right: 4%;
 }
 
 /* Ícone lavender-light no livro fechado (mesmo truque do carrossel em night mode: troca o ficheiro inteiro, já que <img src> não aceita currentColor) */
@@ -331,11 +338,27 @@
   content: url('../images/icons/close-darkBackground.svg');
 }
 
+/* Ícones do livro: sem fade; somem logo que a animação começa e voltam quando o livro assenta */
+#popup-about .popup-close-btn,
 #popup-about-open .popup-close-btn {
-  top: 3%;
-  right: 3%;
+  transition: none;
 }
 
+#popup-about.hide-icons .popup-close-btn,
+#popup-about:has(#about-bg-closed.slide-out) .popup-close-btn,
+#popup-about-open:has(#about-bg-opening:not([hidden])) .popup-close-btn {
+  visibility: hidden;
+}
+
+#popup-about-open .about-close-btn {
+  top: 3%;
+  right: 6%;
+}
+
+#popup-about-open .about-back-btn {
+  bottom: 22%;
+  left: 5%;
+}
 /* ══════════════════════════════
    Agenda (contacts)
    SVG base: 911 × 895
@@ -993,6 +1016,12 @@ body:not(.day-mode) .projects-close-carousel:hover img {
   z-index: 210;
   top: 3%;
   right: 2%;
+}
+
+/* Botões "voltar": o hover genérico trocava a seta pelo X */
+.vinyl-close-open:hover img,
+#popup-about-open .about-back-btn:hover img {
+  content: url('../images/icons/back-hover.svg');
 }
 
 /* Cover-open flap animation */

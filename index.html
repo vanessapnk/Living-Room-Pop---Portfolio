@@ -195,8 +195,8 @@
 
       <div class="vinyl-open-view" id="vinyl-open-view">
         <div class="vinyl-open-wrap">
-          <button class="popup-close-btn vinyl-close-open" id="vinyl-close-open" aria-label="Fechar vinil">
-            <img src="images/icons/close.svg" alt="Fechar">
+          <button class="popup-close-btn vinyl-close-open" id="vinyl-close-open" aria-label="Voltar">
+            <img src="images/icons/back.svg" alt="Voltar">
           </button>
           <img class="vinyl-open-img" id="vinyl-open-img" src="" alt="Projeto aberto">
           <img class="vinyl-text vinyl-text-title" id="vinyl-text-title" src="" alt="">
@@ -221,8 +221,11 @@
   <!-- Pop-up About Me (a abrir / aberto) -->
   <div id="popup-about-open" class="popup-overlay">
     <div class="popup-box about-popup">
-      <button class="popup-close-btn" onclick="reverseBookClose()" aria-label="Fechar">
+      <button class="popup-close-btn about-close-btn" onclick="event.stopPropagation(); closePopup('popup-about-open'); closePopup('popup-about')" aria-label="Fechar">
         <img src="images/icons/close.svg" alt="Fechar">
+      </button>
+      <button class="popup-close-btn about-back-btn" onclick="event.stopPropagation(); reverseBookClose()" aria-label="Voltar">
+        <img src="images/icons/back.svg" alt="Voltar">
       </button>
 
       <img class="about-bg" id="about-bg-opening" src="images/popups/about me_opening.svg" alt="Livro a abrir">
